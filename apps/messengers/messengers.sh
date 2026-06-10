@@ -1,7 +1,7 @@
 # apps/messengers/messengers.sh — chat / messaging clients
 # Each carries a privacy bar (rough, opinionated — not a formal audit).
 
-MESSENGERS_IDS=(signal session telegram element discord)
+MESSENGERS_IDS=(signal session telegram element discord slack zapzap)
 
 APP_signal_NAME="Signal"
 APP_signal_DESC="Gold-standard E2E messenger. Requires phone number."
@@ -55,4 +55,24 @@ APP_discord_DEFAULT_IN=("gaming")
 install_discord() {
     ensure_flathub
     install_flatpak "Discord" "com.discordapp.Discord"
+}
+
+APP_slack_NAME="Slack"
+APP_slack_DESC="Work chat. Proprietary, no E2E."
+APP_slack_SCORE="▓▓▓░░░░░░░"
+APP_slack_PROFILES=("dev" "general")
+APP_slack_DEFAULT_IN=()
+install_slack() {
+    ensure_flathub
+    install_flatpak "Slack" "com.slack.Slack"
+}
+
+APP_zapzap_NAME="ZapZap (WhatsApp)"
+APP_zapzap_DESC="WhatsApp Web wrapper. Chats E2E, but Meta sees metadata."
+APP_zapzap_SCORE="▓▓▓▓░░░░░░"
+APP_zapzap_PROFILES=("general")
+APP_zapzap_DEFAULT_IN=()
+install_zapzap() {
+    ensure_flathub
+    install_flatpak "ZapZap (WhatsApp)" "com.rtosta.zapzap"
 }

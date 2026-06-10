@@ -1,6 +1,6 @@
 # apps/browsers/browsers.sh — web browsers
 
-BROWSERS_IDS=(firefox vivaldi librewolf chrome operagx)
+BROWSERS_IDS=(firefox vivaldi librewolf chrome operagx brave chromium)
 
 APP_firefox_NAME="Firefox"
 APP_firefox_DESC="Mozilla Firefox (Mint .deb, not snap)."
@@ -51,3 +51,18 @@ install_operagx() {
         "/etc/apt/sources.list.d/opera-gx.list" \
         "opera-gx-stable"
 }
+
+APP_brave_NAME="Brave"
+APP_brave_DESC="Chromium with built-in ad/tracker blocking (flatpak)."
+APP_brave_PROFILES=("privacy" "general")
+APP_brave_DEFAULT_IN=()
+install_brave() {
+    ensure_flathub
+    install_flatpak "Brave" "com.brave.Browser"
+}
+
+APP_chromium_NAME="Chromium"
+APP_chromium_DESC="Open-source Chrome base (Mint's native .deb, not snap)."
+APP_chromium_PROFILES=("general" "dev")
+APP_chromium_DEFAULT_IN=()
+install_chromium() { install_apt "Chromium" chromium; }

@@ -1,6 +1,6 @@
 # apps/media/media.sh — media & creative tools
 
-MEDIA_IDS=(kdenlive obs handbrake gimp inkscape davinci)
+MEDIA_IDS=(kdenlive obs handbrake gimp inkscape davinci audacity krita)
 
 APP_kdenlive_NAME="KDenlive"
 APP_kdenlive_DESC="Non-linear video editor."
@@ -57,4 +57,22 @@ a free account, then you download a .run installer. After download:
   sudo ./DaVinci_Resolve_*.run
 On Mint you also typically need libssl1.1 from an older Ubuntu repo and
 to disable Wayland — see the Blackmagic forum for current notes."
+}
+
+APP_audacity_NAME="Audacity"
+APP_audacity_DESC="Audio recorder & editor (flatpak)."
+APP_audacity_PROFILES=("content")
+APP_audacity_DEFAULT_IN=()
+install_audacity() {
+    ensure_flathub
+    install_flatpak "Audacity" "org.audacityteam.Audacity"
+}
+
+APP_krita_NAME="Krita"
+APP_krita_DESC="Digital painting & illustration (flatpak)."
+APP_krita_PROFILES=("content")
+APP_krita_DEFAULT_IN=()
+install_krita() {
+    ensure_flathub
+    install_flatpak "Krita" "org.kde.krita"
 }

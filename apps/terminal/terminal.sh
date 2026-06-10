@@ -1,6 +1,6 @@
 # apps/terminal/terminal.sh — terminal emulators, multiplexers, shells
 
-TERMINAL_IDS=(tmux terminator tilix zsh neofetch)
+TERMINAL_IDS=(tmux terminator tilix zsh neofetch btop kitty)
 
 APP_tmux_NAME="Tmux"
 APP_tmux_DESC="Terminal multiplexer."
@@ -48,3 +48,15 @@ APP_neofetch_DESC="System info screenshot tool."
 APP_neofetch_PROFILES=("dev" "general")
 APP_neofetch_DEFAULT_IN=("dev" "general")
 install_neofetch() { install_apt "Neofetch" neofetch; }
+
+APP_btop_NAME="btop"
+APP_btop_DESC="Beautiful TUI resource monitor (CPU/mem/net/disk)."
+APP_btop_PROFILES=("dev" "general")
+APP_btop_DEFAULT_IN=()
+install_btop() { install_apt "btop" btop; }
+
+APP_kitty_NAME="Kitty"
+APP_kitty_DESC="Fast GPU-accelerated terminal emulator."
+APP_kitty_PROFILES=("dev")
+APP_kitty_DEFAULT_IN=()
+install_kitty() { install_apt "Kitty" kitty; }

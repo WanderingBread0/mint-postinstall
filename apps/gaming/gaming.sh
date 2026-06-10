@@ -1,6 +1,6 @@
 # apps/gaming/gaming.sh — gaming apps
 
-GAMING_IDS=(steam lutris)
+GAMING_IDS=(steam lutris heroic protonupqt)
 
 APP_steam_NAME="Steam"
 APP_steam_DESC="Valve's game launcher. Enables multilib (i386)."
@@ -23,4 +23,22 @@ APP_lutris_DEFAULT_IN=("gaming")
 install_lutris() {
     ensure_flathub
     install_flatpak "Lutris" "net.lutris.Lutris"
+}
+
+APP_heroic_NAME="Heroic Launcher"
+APP_heroic_DESC="Epic Games / GOG / Amazon Prime launcher (flatpak)."
+APP_heroic_PROFILES=("gaming")
+APP_heroic_DEFAULT_IN=()
+install_heroic() {
+    ensure_flathub
+    install_flatpak "Heroic Launcher" "com.heroicgameslauncher.hgl"
+}
+
+APP_protonupqt_NAME="ProtonUp-Qt"
+APP_protonupqt_DESC="Install/manage Proton-GE & Wine-GE for Steam and Lutris (flatpak)."
+APP_protonupqt_PROFILES=("gaming")
+APP_protonupqt_DEFAULT_IN=()
+install_protonupqt() {
+    ensure_flathub
+    install_flatpak "ProtonUp-Qt" "net.davidotek.pupgui2"
 }
